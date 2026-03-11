@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>やつリンク — 八ヶ岳山麓のひと・もの・こと</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Shippori+Mincho:wght@400;500;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --forest: #2d4a2d;
+  --moss: #4a6741;
+  --sage: #7a9e72;
+  --mist: #b8cdb5;
+  --cream: #f5f0e8;
+  --warm-white: #faf7f2;
+  --earth: #8b6f47;
+  --bark: #5c4033;
+  --sky: #7bb3c7;
+  --mtn: #3d5a6b;
+  --text-dark: #2a2a2a;
+  --text-mid: #555;
+  --text-light: #888;
+  --border: rgba(74,103,65,0.15);
+  --shadow: 0 4px 24px rgba(45,74,45,0.1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--warm-white);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* ===== HEADER ===== */
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(45,74,45,0.06);
+}
+.header-inner {
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.logo-mark {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, var(--forest), var(--sage));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.logo-text {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--forest);
+  letter-spacing: 0.05em;
+}
+.logo-sub {
+  font-size: 10px;
+  color: var(--text-light);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-top: -2px;
+}
+nav { display: flex; align-items: center; gap: 8px; }
+.nav-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  text-decoration: none;
+}
+.nav-btn.ghost {
+  background: transparent;
+  color: var(--text-mid);
+}
+.nav-btn.ghost:hover { background: var(--cream); color: var(--forest); }
+.nav-btn.primary {
+  background: var(--forest);
+  color: white;
+  font-weight: 500;
+}
+.nav-btn.primary:hover { background: var(--moss); }
+
+/* ===== HERO ===== */
+.hero {
+  background: linear-gradient(160deg, #e8f0e5 0%, #dce9e5 40%, #d4e4ec 100%);
+  padding: 72px 24px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1' fill='%234a6741' opacity='0.08'/%3E%3C/svg%3E") repeat;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(45,74,45,0.1);
+  color: var(--forest);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 600;
+  color: var(--forest);
+  line-height: 1.4;
+  margin-bottom: 16px;
+  position: relative;
+}
+.hero p {
+  font-size: 16px;
+  color: var(--text-mid);
+  max-width: 480px;
+  margin: 0 auto 40px;
+  line-height: 1.9;
+  position: relative;
+}
+.hero-actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; flex-wrap: wrap;
+  position: relative;
+}
+.btn-hero-primary {
+  background: var(--forest);
+  color: white;
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  box-shadow: 0 4px 16px rgba(45,74,45,0.3);
+}
+.btn-hero-primary:hover { background: var(--moss); transform: translateY(-1px); }
+.btn-hero-outline {
+  background: white;
+  color: var(--forest);
+  padding: 14px 32px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+  border: 1.5px solid var(--sage);
+  transition: all 0.2s;
+}
+.btn-hero-outline:hover { background: var(--cream); }
+
+/* mountain silhouette */
+.hero-mountain {
+  position: absolute;
+  bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 800px;
+  opacity: 0.07;
+}
+
+/* ===== STATS ===== */
+.stats {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 28px 24px;
+}
+.stats-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; gap: 0;
+  justify-content: center;
+}
+.stat-item {
+  flex: 1; text-align: center;
+  padding: 0 24px;
+  border-right: 1px solid var(--border);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num {
+  font-family: 'Lato', sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--forest);
+  display: block;
+}
+.stat-label {
+  font-size: 12px;
+  color: var(--text-light);
+  letter-spacing: 0.05em;
+}
+
+/* ===== TABS ===== */
+.tabs-wrap {
+  max-width: 1100px; margin: 0 auto;
+  padding: 48px 24px 0;
+}
+.tabs-header {
+  display: flex; gap: 4px;
+  background: var(--cream);
+  padding: 4px;
+  border-radius: 12px;
+  margin-bottom: 32px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.tab-btn.active {
+  background: white;
+  color: var(--forest);
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+.tab-btn:hover:not(.active) { color: var(--text-mid); }
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px;
+  align-items: center;
+}
+.filter-pill {
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--text-mid);
+  transition: all 0.2s;
+}
+.filter-pill.active {
+  background: var(--forest);
+  color: white;
+  border-color: var(--forest);
+}
+.filter-pill:hover:not(.active) { border-color: var(--sage); color: var(--forest); }
+.filter-search {
+  margin-left: auto;
+  display: flex; align-items: center;
+  background: white;
+  border: 1.5px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 16px;
+  gap: 8px;
+}
+.filter-search input {
+  border: none; outline: none;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 13px;
+  color: var(--text-dark);
+  background: transparent;
+  width: 180px;
+}
+.filter-search input::placeholder { color: var(--text-light); }
+
+/* ===== CARDS GRID ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding-bottom: 60px;
+}
+
+.card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: all 0.25s;
+  cursor: pointer;
+  position: relative;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(45,74,45,0.12);
+  border-color: var(--mist);
+}
+.card-img {
+  height: 180px;
+  position: relative;
+  overflow: hidden;
+}
+.card-img-bg {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px;
+  transition: transform 0.4s ease;
+}
+.card:hover .card-img-bg { transform: scale(1.05); }
+.card-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(4px);
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--forest);
+  letter-spacing: 0.05em;
+}
+.card-fav {
+  position: absolute;
+  top: 12px; right: 12px;
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(4px);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform 0.2s;
+  border: none;
+  color: #ccc;
+}
+.card-fav.liked { color: #e05555; }
+.card-fav:hover { transform: scale(1.1); }
+
+.card-body { padding: 20px; }
+.card-meta {
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.card-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.card-author { font-size: 12px; color: var(--text-light); }
+.card-date { font-size: 12px; color: var(--text-light); margin-left: auto; }
+.card-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.card-desc {
+  font-size: 13px;
+  color: var(--text-mid);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; gap: 16px;
+}
+.card-stat {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 12px;
+  color: var(--text-light);
+}
+.card-action {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--forest);
+  display: flex; align-items: center; gap: 4px;
+}
+
+/* EVENT CARD */
+.card.event .card-img-bg {
+  background: linear-gradient(135deg, #e8f0e5, #d4e4ec);
+}
+.card.people .card-img-bg {
+  background: linear-gradient(135deg, #f0ead8, #e8e0d0);
+}
+.card.shop .card-img-bg {
+  background: linear-gradient(135deg, #d4e4ec, #e0ecd4);
+}
+.card.recruit .card-img-bg {
+  background: linear-gradient(135deg, #f5e8d4, #ead4e8);
+}
+
+/* ===== MAP SECTION ===== */
+.map-section {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 0;
+  margin-bottom: 60px;
+}
+.map-header {
+  padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.map-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-dark);
+}
+.map-area {
+  height: 420px;
+  background:
+    linear-gradient(rgba(184,205,181,0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184,205,181,0.3) 1px, transparent 1px),
+    linear-gradient(135deg, #e8f2e5 0%, #dce9e0 30%, #d0e5e0 60%, #cde3ea 100%);
+  background-size: 40px 40px, 40px 40px, 100% 100%;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.map-yatsugatake {
+  position: absolute;
+  bottom: 40px; left: 50%; transform: translateX(-50%);
+}
+.mountain-svg { width: 500px; opacity: 0.15; }
+.map-pin {
+  position: absolute;
+  display: flex; flex-direction: column; align-items: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.map-pin:hover { transform: scale(1.15); }
+.pin-dot {
+  width: 36px; height: 36px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.pin-dot span { transform: rotate(45deg); font-size: 16px; }
+.pin-label {
+  margin-top: 6px;
+  background: white;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-dark);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  white-space: nowrap;
+}
+.map-legend {
+  position: absolute; bottom: 16px; right: 16px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(4px);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex; flex-direction: column; gap: 6px;
+  border: 1px solid var(--border);
+}
+.legend-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px;
+  color: var(--text-mid);
+}
+.legend-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+}
+
+/* ===== COMMUNITY FEED ===== */
+.feed-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+}
+.feed-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--mist);
+}
+.feed-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+}
+.feed-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.feed-name { font-size: 14px; font-weight: 500; color: var(--text-dark); }
+.feed-sub { font-size: 12px; color: var(--text-light); }
+.feed-time { margin-left: auto; font-size: 12px; color: var(--text-light); }
+.feed-body { font-size: 14px; color: var(--text-mid); line-height: 1.8; margin-bottom: 14px; }
+.feed-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.feed-tag {
+  padding: 3px 10px;
+  background: var(--cream);
+  color: var(--forest);
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.feed-actions { display: flex; gap: 16px; }
+.feed-action-btn {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 13px;
+  color: var(--text-light);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+.feed-action-btn:hover { background: var(--cream); color: var(--forest); }
+.feed-action-btn.liked { color: #e05555; }
+
+/* ===== POST BOX ===== */
+.post-box {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.post-input-wrap { flex: 1; }
+.post-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--warm-white);
+}
+.post-input:focus { border-color: var(--sage); }
+.post-input-actions {
+  display: flex; align-items: center; gap: 8px; margin-top: 10px;
+}
+.post-attach-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: transparent;
+  font-size: 12px;
+  color: var(--text-mid);
+  cursor: pointer;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  transition: all 0.2s;
+}
+.post-attach-btn:hover { border-color: var(--sage); color: var(--forest); }
+.post-submit {
+  margin-left: auto;
+  padding: 8px 20px;
+  background: var(--forest);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.post-submit:hover { background: var(--moss); }
+
+/* ===== SIDEBAR ===== */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+  max-width: 1100px; margin: 0 auto;
+  padding: 0 24px 60px;
+}
+.sidebar {}
+.sidebar-card {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.sidebar-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sidebar-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* trending tags */
+.trending-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.trending-tag {
+  padding: 6px 12px;
+  background: var(--cream);
+  border-radius: 8px;
+  font-size: 12px;
+  color: var(--forest);
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 4px;
+}
+.trending-tag:hover { background: var(--mist); }
+.trending-count { font-size: 10px; color: var(--text-light); }
+
+/* members */
+.member-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.member-item:last-child { border-bottom: none; }
+.member-item:hover { padding-left: 4px; }
+.member-avatar {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.member-name { font-size: 13px; font-weight: 500; color: var(--text-dark); }
+.member-role { font-size: 11px; color: var(--text-light); }
+.member-follow {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.member-follow.follow {
+  border: 1.5px solid var(--sage);
+  background: transparent;
+  color: var(--forest);
+}
+.member-follow.follow:hover { background: var(--forest); color: white; border-color: var(--forest); }
+.member-follow.following {
+  border: 1.5px solid var(--border);
+  background: var(--cream);
+  color: var(--text-mid);
+}
+
+/* ===== SDGs BADGE ===== */
+.sdgs-strip {
+  background: linear-gradient(135deg, var(--forest), var(--mtn));
+  padding: 32px 24px;
+  text-align: center;
+  color: white;
+}
+.sdgs-strip h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.sdgs-strip p { font-size: 13px; opacity: 0.75; margin-bottom: 20px; }
+.sdgs-goals {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  max-width: 600px; margin: 0 auto;
+}
+.sdg-badge {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* ===== TAB CONTENT ===== */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ===== NOTIFICATION DOT ===== */
+.notif-dot {
+  width: 8px; height: 8px;
+  background: #e05555;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 4px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--forest);
+  color: rgba(255,255,255,0.65);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 13px;
+  line-height: 2;
+}
+footer strong { color: white; font-family: 'Shippori Mincho', serif; font-size: 18px; display: block; margin-bottom: 8px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; }
+  .stats-inner { gap: 0; }
+  .stat-item { padding: 0 12px; }
+  .stat-num { font-size: 22px; }
+  nav .ghost { display: none; }
+  .filter-search { display: none; }
+  .hero-actions { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">🏔️</div>
+      <div>
+        <span class="logo-text">やつリンク</span>
+        <span class="logo-sub">YATSUGATAKE COMMUNITY</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#" class="nav-btn ghost">ホーム</a>
+      <a href="#" class="nav-btn ghost">マップ</a>
+      <a href="#" class="nav-btn ghost">イベント</a>
+      <a href="#" class="nav-btn primary">参加する</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-mountain" viewBox="0 0 1200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 200 L200 80 L280 120 L400 20 L520 90 L600 40 L700 100 L800 30 L900 110 L1000 60 L1100 130 L1200 80 L1200 200 Z" fill="#4a6741"/>
+  </svg>
+  <div class="hero-badge">🌿 八ヶ岳山麓の地域コミュニティ</div>
+  <h1>八ヶ岳でつながる、<br>ひと・もの・こと</h1>
+  <p>八ヶ岳山麓に暮らす人々が情報を共有し、地域・環境・人々を元気にする<br>SDGsの実現を目指したコミュニティプラットフォーム</p>
+  <div class="hero-actions">
+    <button class="btn-hero-primary" onclick="scrollToMain()">コミュニティに参加する</button>
+    <button class="btn-hero-outline" onclick="showTab('map')">📍 マップを見る</button>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num">1,248</span>
+      <span class="stat-label">登録メンバー</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">342</span>
+      <span class="stat-label">お店・スポット</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">89</span>
+      <span class="stat-label">今月のイベント</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">56</span>
+      <span class="stat-label">募集中の仕事</span>
+    </div>
+  </div>
+</div>
+
+<!-- SDGs STRIP -->
+<div class="sdgs-strip">
+  <h2>🌱 SDGsへの取り組み</h2>
+  <p>八ヶ岳山麓の豊かな自然と共生しながら、持続可能な地域づくりを目指しています</p>
+  <div class="sdgs-goals">
+    <span class="sdg-badge" style="background:rgba(255,255,255,0.15)">🤝 パートナーシップ</span>
+    <span class="sdg-badge" style="background:rgba(255,255,255,0.15)">🌿 陸の豊かさ</span>
+    <span class="sdg-badge" style="background:rgba(255,255,255,0.15)">💧 きれいな水</span>
+    <span class="sdg-badge" style="background:rgba(255,255,255,0.15)">🏙️ 住み続けられるまち</span>
+    <span class="sdg-badge" style="background:rgba(255,255,255,0.15)">⚡ クリーンエネルギー</span>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content" style="padding-top: 32px;">
+  <div style="max-width:1100px; margin:0 auto; padding:0 24px;">
+    <!-- TABS -->
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="switchTab('feed', this)">💬 みんなの声</button>
+      <button class="tab-btn" onclick="switchTab('people', this)">👥 ひと</button>
+      <button class="tab-btn" onclick="switchTab('shop', this)">🛍️ もの・お店</button>
+      <button class="tab-btn" onclick="switchTab('event', this)">📅 イベント</button>
+      <button class="tab-btn" onclick="switchTab('map', this)">🗺️ マップ</button>
+    </div>
+  </div>
+
+  <!-- FEED TAB -->
+  <div id="tab-feed" class="tab-content active">
+    <div class="main-layout">
+      <div>
+        <!-- POST BOX -->
+        <div class="post-box">
+          <div class="feed-avatar" style="background:#e8f0e5">😊</div>
+          <div class="post-input-wrap">
+            <textarea class="post-input" rows="2" placeholder="八ヶ岳での出来事、お知らせ、情報を共有しましょう…"></textarea>
+            <div class="post-input-actions">
+              <button class="post-attach-btn">📷 写真</button>
+              <button class="post-attach-btn">📍 場所</button>
+              <button class="post-attach-btn">#️⃣ タグ</button>
+              <button class="post-submit">投稿する</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FEED ITEMS -->
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:#e8f0e5">🧑‍🌾</div>
+            <div>
+              <div class="feed-name">田中 農園</div>
+              <div class="feed-sub">原村 · 農業</div>
+            </div>
+            <span class="feed-time">2時間前</span>
+          </div>
+          <div class="feed-body">
+          今年の蓼科高原のレタスが出荷はじまりました！🥬 小海線沿いの直売所に並べてますので、ぜひ立ち寄ってみてください。朝採り新鮮です。農業体験ボランティアも随時募集中！
+          </div>
+          <div class="feed-tags">
+            <span class="feed-tag">#農業</span>
+            <span class="feed-tag">#原村</span>
+            <span class="feed-tag">#直売所</span>
+            <span class="feed-tag">#ボランティア募集</span>
+          </div>
+          <div class="feed-actions">
+            <button class="feed-action-btn liked" onclick="toggleLike(this)">❤️ 48</button>
+            <button class="feed-action-btn">💬 12</button>
+            <button class="feed-action-btn">🔁 シェア</button>
+          </div>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:#d4e4ec">🏕️</div>
+            <div>
+              <div class="feed-name">八ヶ岳自然学校</div>
+              <div class="feed-sub">清里 · 教育</div>
+            </div>
+            <span class="feed-time">5時間前</span>
+          </div>
+          <div class="feed-body">
+          【お知らせ】来月の子ども自然体験プログラム「八ヶ岳の森探検」参加者を募集しています🌲 親子で参加できます！定員20名。事前申込制。詳細はプロフィールのリンクから。
+          </div>
+          <div class="feed-tags">
+            <span class="feed-tag">#子育て</span>
+            <span class="feed-tag">#自然体験</span>
+            <span class="feed-tag">#清里</span>
+            <span class="feed-tag">#イベント</span>
+          </div>
+          <div class="feed-actions">
+            <button class="feed-action-btn" onclick="toggleLike(this)">🤍 31</button>
+            <button class="feed-action-btn">💬 8</button>
+            <button class="feed-action-btn">🔁 シェア</button>
+          </div>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:#f0ead8">☕</div>
+            <div>
+              <div class="feed-name">山麓カフェ Mori</div>
+              <div class="feed-sub">富士見町 · カフェ</div>
+            </div>
+            <span class="feed-time">昨日</span>
+          </div>
+          <div class="feed-body">
+          週末限定のガレット始めました🍽️ 地元農家さんのそば粉を使用した本格ブルターニュ風ガレット。八ヶ岳の景色を眺めながらどうぞ。テラス席も開放しています！
+          </div>
+          <div class="feed-tags">
+            <span class="feed-tag">#カフェ</span>
+            <span class="feed-tag">#富士見町</span>
+            <span class="feed-tag">#地産地消</span>
+          </div>
+          <div class="feed-actions">
+            <button class="feed-action-btn" onclick="toggleLike(this)">🤍 67</button>
+            <button class="feed-action-btn">💬 21</button>
+            <button class="feed-action-btn">🔁 シェア</button>
+          </div>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-header">
+            <div class="feed-avatar" style="background:#e8e0f0">🎨</div>
+            <div>
+              <div class="feed-name">佐藤 アート工房</div>
+              <div class="feed-sub">小淵沢 · クリエイター</div>
+            </div>
+            <span class="feed-time">2日前</span>
+          </div>
+          <div class="feed-body">
+          八ヶ岳の木材を使ったアート作品を展示販売中です🪵 廃材を活かしたサステナブルなアクセサリーや雑貨も。「もの」を大切にする文化を一緒に広げませんか？ワークショップも開催予定！
+          </div>
+          <div class="feed-tags">
+            <span class="feed-tag">#アート</span>
+            <span class="feed-tag">#木工</span>
+            <span class="feed-tag">#小淵沢</span>
+            <span class="feed-tag">#ワークショップ</span>
+          </div>
+          <div class="feed-actions">
+            <button class="feed-action-btn" onclick="toggleLike(this)">🤍 43</button>
+            <button class="feed-action-btn">💬 15</span></button>
+            <button class="feed-action-btn">🔁 シェア</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title">🔥 話題のタグ</div>
+          <div class="trending-tags">
+            <span class="trending-tag">#農業体験 <span class="trending-count">24</span></span>
+            <span class="trending-tag">#移住相談 <span class="trending-count">18</span></span>
+            <span class="trending-tag">#清里 <span class="trending-count">31</span></span>
+            <span class="trending-tag">#ハンドメイド <span class="trending-count">12</span></span>
+            <span class="trending-tag">#冬イベント <span class="trending-count">9</span></span>
+            <span class="trending-tag">#子育て <span class="trending-count">22</span></span>
+            <span class="trending-tag">#原村 <span class="trending-count">15</span></span>
+            <span class="trending-tag">#山岳ガイド <span class="trending-count">8</span></span>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-title">👋 新着メンバー</div>
+          <div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:#e8f0e5">🌱</div>
+              <div>
+                <div class="member-name">山田 みどり</div>
+                <div class="member-role">有機農家 · 原村</div>
+              </div>
+              <button class="member-follow follow" onclick="toggleFollow(this)">フォロー</button>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:#d4e4ec">🏔️</div>
+              <div>
+                <div class="member-name">鈴木 登山ガイド</div>
+                <div class="member-role">ガイド · 茅野市</div>
+              </div>
+              <button class="member-follow following" onclick="toggleFollow(this)">フォロー中</button>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:#f5e8d4">☕</div>
+              <div>
+                <div class="member-name">木村 珈琲店</div>
+                <div class="member-role">カフェ · 小淵沢</div>
+              </div>
+              <button class="member-follow follow" onclick="toggleFollow(this)">フォロー</button>
+            </div>
+            <div class="member-item">
+              <div class="member-avatar" style="background:#ead4e8">🎭</div>
+              <div>
+                <div class="member-name">中村 アーティスト</div>
+                <div class="member-role">陶芸家 · 富士見町</div>
+              </div>
+              <button class="member-follow follow" onclick="toggleFollow(this)">フォロー</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" style="background: linear-gradient(135deg, #e8f5e4, #ddf0ea);">
+          <div class="sidebar-title" style="color:var(--forest)">🌿 移住・定住相談</div>
+          <p style="font-size:13px; color:var(--text-mid); line-height:1.8; margin-bottom:12px;">八ヶ岳への移住を検討中の方は、地域コーディネーターに相談できます。</p>
+          <button style="width:100%; padding:10px; background:var(--forest); color:white; border:none; border-radius:8px; font-family:'Zen Kaku Gothic New',sans-serif; font-size:13px; font-weight:500; cursor:pointer;">相談してみる →</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- PEOPLE TAB -->
+  <div id="tab-people" class="tab-content">
+    <div style="max-width:1100px; margin:0 auto; padding:0 24px 60px;">
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="setFilter(this)">すべて</button>
+        <button class="filter-pill" onclick="setFilter(this)">農業・食</button>
+        <button class="filter-pill" onclick="setFilter(this)">クリエイター</button>
+        <button class="filter-pill" onclick="setFilter(this)">観光・ガイド</button>
+        <button class="filter-pill" onclick="setFilter(this)">子育て</button>
+        <div class="filter-search">🔍<input type="text" placeholder="名前・キーワードで検索"></div>
+      </div>
+      <div class="cards-grid" id="people-grid">
+        <!-- People cards generated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP TAB -->
+  <div id="tab-shop" class="tab-content">
+    <div style="max-width:1100px; margin:0 auto; padding:0 24px 60px;">
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="setFilter(this)">すべて</button>
+        <button class="filter-pill" onclick="setFilter(this)">農産物・食材</button>
+        <button class="filter-pill" onclick="setFilter(this)">カフェ・飲食</button>
+        <button class="filter-pill" onclick="setFilter(this)">工芸・雑貨</button>
+        <button class="filter-pill" onclick="setFilter(this)">体験・サービス</button>
+        <div class="filter-search">🔍<input type="text" placeholder="お店・商品を検索"></div>
+      </div>
+      <div class="cards-grid" id="shop-grid"></div>
+    </div>
+  </div>
+
+  <!-- EVENT TAB -->
+  <div id="tab-event" class="tab-content">
+    <div style="max-width:1100px; margin:0 auto; padding:0 24px 60px;">
+      <div class="filter-bar">
+        <button class="filter-pill active" onclick="setFilter(this)">すべて</button>
+        <button class="filter-pill" onclick="setFilter(this)">ワークショップ</button>
+        <button class="filter-pill" onclick="setFilter(this)">自然体験</button>
+        <button class="filter-pill" onclick="setFilter(this)">マーケット</button>
+        <button class="filter-pill" onclick="setFilter(this)">移住相談</button>
+        <div class="filter-search">🔍<input type="text" placeholder="イベントを検索"></div>
+      </div>
+      <div class="cards-grid" id="event-grid"></div>
+    </div>
+  </div>
+
+  <!-- MAP TAB -->
+  <div id="tab-map" class="tab-content">
+    <div style="max-width:1100px; margin:0 auto; padding:0 24px 60px;">
+      <div class="map-section">
+        <div class="map-header">
+          <span class="map-title">🗺️ 八ヶ岳山麓マップ</span>
+          <div style="display:flex; gap:8px;">
+            <button class="filter-pill active" onclick="setFilter(this)">すべて</button>
+            <button class="filter-pill" onclick="setFilter(this)">お店</button>
+            <button class="filter-pill" onclick="setFilter(this)">人物</button>
+            <button class="filter-pill" onclick="setFilter(this)">イベント</button>
+          </div>
+        </div>
+        <div class="map-area">
+          <!-- Mountain silhouette -->
+          <svg class="mountain-svg" viewBox="0 0 800 200" fill="none">
+            <path d="M0 200 L150 60 L200 90 L300 10 L400 70 L480 20 L570 80 L640 30 L720 90 L800 50 L800 200Z" fill="#4a6741"/>
+          </svg>
+
+          <!-- Map Pins -->
+          <div class="map-pin" style="left:22%;top:35%">
+            <div class="pin-dot" style="background:#4a9e4a"><span>🥬</span></div>
+            <div class="pin-label">田中農園</div>
+          </div>
+          <div class="map-pin" style="left:38%;top:28%">
+            <div class="pin-dot" style="background:#7bb3c7"><span>☕</span></div>
+            <div class="pin-label">山麓カフェ Mori</div>
+          </div>
+          <div class="map-pin" style="left:55%;top:42%">
+            <div class="pin-dot" style="background:#c77b7b"><span>🎨</span></div>
+            <div class="pin-label">佐藤アート工房</div>
+          </div>
+          <div class="map-pin" style="left:68%;top:30%">
+            <div class="pin-dot" style="background:#9b7bc7"><span>🏕️</span></div>
+            <div class="pin-label">八ヶ岳自然学校</div>
+          </div>
+          <div class="map-pin" style="left:45%;top:55%">
+            <div class="pin-dot" style="background:#c7a77b"><span>🏔️</span></div>
+            <div class="pin-label">登山ガイド</div>
+          </div>
+          <div class="map-pin" style="left:30%;top:50%">
+            <div class="pin-dot" style="background:#7bc7b3"><span>🌿</span></div>
+            <div class="pin-label">有機農家 山田</div>
+          </div>
+
+          <!-- Legend -->
+          <div class="map-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#4a9e4a"></div>農業・食</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#7bb3c7"></div>カフェ・飲食</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#c77b7b"></div>クリエイター</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#9b7bc7"></div>体験・教育</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>やつリンク</strong>
+  八ヶ岳山麓におけるひと・もの・ことをつなげ、地域・環境・人々を元気にするSDGsの実現を目指しています。<br>
+  © 2024 やつリンク — Yatsugatake Community Platform
+</footer>
+
+<script>
+// Tab switching
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+  btn.classList.add('active');
+}
+function showTab(tabName) {
+  const btn = [...document.querySelectorAll('.tab-btn')].find(b => b.textContent.includes(tabName === 'map' ? 'マップ' : tabName));
+  if (btn) switchTab(tabName, btn);
+  document.getElementById('main-content').scrollIntoView({behavior:'smooth'});
+}
+function scrollToMain() {
+  document.getElementById('main-content').scrollIntoView({behavior:'smooth'});
+}
+
+// Filter pills
+function setFilter(el) {
+  const parent = el.closest('.filter-bar');
+  parent.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Like toggle
+function toggleLike(btn) {
+  const num = parseInt(btn.textContent.replace(/\D/g,''));
+  if (btn.classList.contains('liked')) {
+    btn.classList.remove('liked');
+    btn.innerHTML = '🤍 ' + (num - 1);
+  } else {
+    btn.classList.add('liked');
+    btn.innerHTML = '❤️ ' + (num + 1);
+  }
+}
+
+// Follow toggle
+function toggleFollow(btn) {
+  if (btn.classList.contains('follow')) {
+    btn.classList.remove('follow');
+    btn.classList.add('following');
+    btn.textContent = 'フォロー中';
+  } else {
+    btn.classList.remove('following');
+    btn.classList.add('follow');
+    btn.textContent = 'フォロー';
+  }
+}
+
+// Generate People cards
+const people = [
+  {emoji:'🧑‍🌾', bg:'#e8f0e5', name:'田中 農園', sub:'原村 · 農業', desc:'高原野菜の有機栽培を20年。農業体験ボランティア随時受入中！', tags:['農業','有機','ボランティア'], stats:'128フォロワー'},
+  {emoji:'🏔️', bg:'#d4e4ec', name:'鈴木 登山ガイド', sub:'茅野市 · ガイド', desc:'八ヶ岳全山制覇のプロガイド。初心者から上級者まで対応します。', tags:['登山','ガイド','自然'], stats:'94フォロワー'},
+  {emoji:'🎨', bg:'#f0e8f0', name:'佐藤 アート工房', sub:'小淵沢 · クリエイター', desc:'廃材を活かした木工アート。地元素材へのこだわりが原動力です。', tags:['アート','木工','SDGs'], stats:'210フォロワー'},
+  {emoji:'☕', bg:'#f5e8d4', name:'木村 珈琲店', sub:'小淵沢 · カフェ', desc:'標高1000mで自家焙煎。八ヶ岳の清水で淹れる特別な一杯を。', tags:['カフェ','自家焙煎'], stats:'315フォロワー'},
+  {emoji:'🌿', bg:'#e0f0e8', name:'山田 みどり', sub:'富士見町 · 農家', desc:'自然農法で野菜・ハーブを栽培。マルシェ出店と宅配BOX運営中。', tags:['有機農業','ハーブ','マルシェ'], stats:'87フォロワー'},
+  {emoji:'🎭', bg:'#ead4e8', name:'中村 陶芸家', sub:'富士見町 · 工芸', desc:'八ヶ岳の土を使った陶器づくり。体験教室を毎週末開催しています。', tags:['陶芸','ワークショップ'], stats:'156フォロワー'},
+];
+
+const peopleGrid = document.getElementById('people-grid');
+people.forEach(p => {
+  peopleGrid.innerHTML += `
+  <div class="card people">
+    <div class="card-img">
+      <div class="card-img-bg" style="background:linear-gradient(135deg, ${p.bg}, ${p.bg}dd); font-size:72px;">${p.emoji}</div>
+      <span class="card-tag">${p.sub.split(' · ')[1]}</span>
+      <button class="card-fav" onclick="toggleLike(this)">🤍</button>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${p.name}</div>
+      <div class="card-meta" style="margin-bottom:8px">
+        <span style="font-size:12px; color:var(--text-light)">📍 ${p.sub.split(' · ')[0]}</span>
+        <span class="card-date">👤 ${p.stats}</span>
+      </div>
+      <div class="card-desc">${p.desc}</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:12px;">
+        ${p.tags.map(t => `<span style="font-size:11px; padding:3px 10px; background:var(--cream); border-radius:6px; color:var(--forest);">#${t}</span>`).join('')}
+      </div>
+    </div>
+    <div class="card-footer">
+      <span class="card-action" style="margin-left:0; cursor:pointer">メッセージ</span>
+      <button onclick="toggleFollow(this)" class="member-follow follow" style="margin-left:auto">フォロー</button>
+    </div>
+  </div>`;
+});
+
+// Generate Shop cards
+const shops = [
+  {emoji:'🥬', bg:'#e8f0e5,#dff0d8', name:'原村直売所', sub:'農産物・食材', loc:'原村', desc:'朝採れ野菜・果物を地元農家から直接お届け。毎朝7時オープン。', price:'¥200〜', rating:'4.8'},
+  {emoji:'☕', bg:'#f5e8d4,#efe0c8', name:'山麓カフェ Mori', sub:'カフェ・飲食', loc:'富士見町', desc:'八ヶ岳を望むテラス席でゆっくりと。週末限定ガレットが人気。', price:'¥800〜', rating:'4.9'},
+  {emoji:'🪵', bg:'#ead4b8,#e0c8a8', name:'木工アトリエ森', sub:'工芸・雑貨', loc:'小淵沢', desc:'八ヶ岳の木材を使ったオリジナル雑貨。廃材リサイクル商品も。', price:'¥1,200〜', rating:'4.7'},
+  {emoji:'🌸', bg:'#f0e8f5,#e8d8f0', name:'ハーブ農園 野の花', sub:'農産物・食材', loc:'北杜市', desc:'無農薬ハーブのフレッシュバンドルと加工品。摘み取り体験も好評。', price:'¥500〜', rating:'4.6'},
+  {emoji:'🏕️', bg:'#d4eced,#c8e8ea', name:'アウトドアレンタル Yatsu', sub:'体験・サービス', loc:'清里', desc:'テント・登山用品・自転車レンタル。初心者サポートも充実。', price:'¥1,500/日〜', rating:'4.5'},
+  {emoji:'🍞', bg:'#f5f0d4,#eee8c4', name:'石窯パン こもれび', sub:'カフェ・飲食', loc:'原村', desc:'地元小麦と天然酵母で焼く石窯パン。土日は特製スープセットも。', price:'¥350〜', rating:'4.8'},
+];
+const shopGrid = document.getElementById('shop-grid');
+shops.forEach(s => {
+  shopGrid.innerHTML += `
+  <div class="card shop">
+    <div class="card-img">
+      <div class="card-img-bg" style="background:linear-gradient(135deg, ${s.bg}); font-size:72px;">${s.emoji}</div>
+      <span class="card-tag">${s.sub}</span>
+      <button class="card-fav" onclick="this.classList.toggle('liked'); this.textContent=this.classList.contains('liked')?'❤️':'🤍'">🤍</button>
+    </div>
+    <div class="card-body">
+      <div class="card-title">${s.name}</div>
+      <div class="card-meta">
+        <span style="font-size:12px;color:var(--text-light)">📍 ${s.loc}</span>
+        <span class="card-date">⭐ ${s.rating}</span>
+      </div>
+      <div class="card-desc">${s.desc}</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-stat">💴 ${s.price}</span>
+      <span class="card-action">詳細を見る →</span>
+    </div>
+  </div>`;
+});
+
+// Generate Event cards
+const events = [
+  {emoji:'🌱', bg:'#e8f5e4,#dff0da', name:'農業体験ワークショップ', sub:'ワークショップ', loc:'原村', date:'3月22日（土）', desc:'プロ農家と一緒に土づくりから学ぶ半日体験。昼食付き。定員15名。', fee:'¥2,000', remain:'残り5席'},
+  {emoji:'🏔️', bg:'#d4e8ec,#c8e0ea', name:'八ヶ岳トレッキングツアー', sub:'自然体験', loc:'茅野市', date:'3月29日（土）', desc:'プロガイドと行く早春の八ヶ岳。初心者コースあり。装備レンタル可。', fee:'¥4,500', remain:'残り8席'},
+  {emoji:'🛍️', bg:'#f0ead4,#e8e0c8', name:'春の八ヶ岳マルシェ', sub:'マーケット', loc:'小淵沢駅前', date:'4月5日（土・日）', desc:'地元農家・作家・飲食店が集まる2日間のマルシェ。入場無料。', fee:'無料', remain:'出展者募集中'},
+  {emoji:'🏡', bg:'#dce8f5,#d0e0f0', name:'移住体験ツアー＆相談会', sub:'移住相談', loc:'北杜市', date:'4月12日（土）', desc:'実際に八ヶ岳で暮らす移住者との交流&相談会。宿泊プランあり。', fee:'¥3,000', remain:'残り12席'},
+  {emoji:'🌿', bg:'#e0f0e8,#d4ece0', name:'自然素材クラフト教室', sub:'ワークショップ', loc:'富士見町', date:'4月19日（土）', desc:'八ヶ岳の植物を使ったリース・スワッグ作り。材料費込み。', fee:'¥3,500', remain:'残り3席'},
+  {emoji:'🎵', bg:'#f0d4ec,#e8c8e4', name:'森の音楽会', sub:'イベント', loc:'清里', date:'4月26日（土）', desc:'木々に囲まれた野外ステージで行う小さな音楽フェスティバル。', fee:'¥1,000', remain:'残り20席'},
+];
+const eventGrid = document.getElementById('event-grid');
+events.forEach(e => {
+  eventGrid.innerHTML += `
+  <div class="card event">
+    <div class="card-img">
+      <div class="card-img-bg" style="background:linear-gradient(135deg,${e.bg}); font-size:72px;">${e.emoji}</div>
+      <span class="card-tag">${e.sub}</span>
+      <button class="card-fav" onclick="this.classList.toggle('liked'); this.textContent=this.classList.contains('liked')?'❤️':'🤍'">🤍</button>
+    </div>
+    <div class="card-body">
+      <div class="card-meta">
+        <span style="font-size:12px;color:var(--forest);font-weight:500">📅 ${e.date}</span>
+        <span class="card-date">📍 ${e.loc}</span>
+      </div>
+      <div class="card-title">${e.name}</div>
+      <div class="card-desc">${e.desc}</div>
+    </div>
+    <div class="card-footer">
+      <span class="card-stat">💴 ${e.fee}</span>
+      <span class="card-stat" style="color:${e.remain.includes('3席')||e.remain.includes('5席')?'#e05555':'var(--text-light)'}">🪑 ${e.remain}</span>
+      <span class="card-action">申し込む →</span>
+    </div>
+  </div>`;
+});
+</script>
+</body>
+</html>
